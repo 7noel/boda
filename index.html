@@ -2,120 +2,262 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f7f3ed">
-  <meta name="description" content="Acompáñanos a celebrar la boda de Noel y Estefany.">
-  <title>Noel & Estefany | Nuestra boda</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4d573b">
+  <meta name="description" content="Acompáñanos a celebrar la boda de Noel y Estefany. Confirma tu asistencia.">
+  <title>Noel &amp; Estefany | Nuestra boda</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%234d573b'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='26' fill='%23f4f0e7'%3EN%26E%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <noscript><style>.cover{display:none}body.cover-open{overflow:auto}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
-<body>
-  <div class="grain" aria-hidden="true"></div>
+<body class="cover-open">
 
-  <section class="envelope-screen" id="envelopeScreen" aria-label="Abrir invitación">
-    <div class="envelope-content">
-      <p class="eyebrow">Una invitación especial</p>
-      <div class="monogram">N <span>&</span> E</div>
-      <p class="envelope-names">Noel <span>y</span> Estefany</p>
-      <p class="envelope-date">29 · 03 · 2027</p>
-      <button class="open-button" id="openInvitation" type="button">
-        Abrir invitación <span aria-hidden="true">↗</span>
-      </button>
-      <p class="small-note">Hemos preparado este día con mucho cariño.</p>
+  <!-- ===================== PORTADA: SOBRE CON SELLO ===================== -->
+  <div class="cover" id="cover">
+    <div class="cover-inner">
+      <div class="cover-title">
+        <p class="eyebrow">Noel &amp; Estefany</p>
+        <h1>Nuestra boda</h1>
+      </div>
+
+      <div class="envelope-wrap" id="openEnvelope" role="button" tabindex="0" aria-label="Toca el sello para abrir la invitación">
+        <div class="envelope">
+          <div class="letter">
+            <div class="letter-content">
+              <div class="letter-monogram">N <span>&amp;</span> E</div>
+              <div class="letter-date">29 · 03 · 2027</div>
+            </div>
+          </div>
+          <div class="flap"></div>
+          <div class="seal">N</div>
+          <svg class="botanical left" viewBox="0 0 170 190" aria-hidden="true">
+            <path class="stem" d="M92 186 C 84 130 86 70 96 10"/>
+            <path class="leaf" d="M0 0 C 16 -12 40 -12 58 0 C 40 12 16 12 0 0 Z" transform="translate(86 156) rotate(-38)"/>
+            <path class="leaf" d="M0 0 C 16 -12 40 -12 58 0 C 40 12 16 12 0 0 Z" transform="translate(90 124) rotate(26) scale(.92)"/>
+            <path class="leaf" d="M0 0 C 16 -12 40 -12 58 0 C 40 12 16 12 0 0 Z" transform="translate(88 94) rotate(-42) scale(.84)"/>
+            <path class="leaf" d="M0 0 C 16 -12 40 -12 58 0 C 40 12 16 12 0 0 Z" transform="translate(92 64) rotate(20) scale(.76)"/>
+            <path class="leaf" d="M0 0 C 16 -12 40 -12 58 0 C 40 12 16 12 0 0 Z" transform="translate(94 38) rotate(-30) scale(.66)"/>
+          </svg>
+          <svg class="botanical right" viewBox="0 0 170 190" aria-hidden="true">
+            <path class="stem" d="M92 186 C 84 130 86 70 96 10"/>
+            <path class="leaf" d="M0 0 C 16 -12 40 -12 58 0 C 40 12 16 12 0 0 Z" transform="translate(86 156) rotate(-38)"/>
+            <path class="leaf" d="M0 0 C 16 -12 40 -12 58 0 C 40 12 16 12 0 0 Z" transform="translate(90 124) rotate(26) scale(.92)"/>
+            <path class="leaf" d="M0 0 C 16 -12 40 -12 58 0 C 40 12 16 12 0 0 Z" transform="translate(88 94) rotate(-42) scale(.84)"/>
+            <path class="leaf" d="M0 0 C 16 -12 40 -12 58 0 C 40 12 16 12 0 0 Z" transform="translate(92 64) rotate(20) scale(.76)"/>
+            <path class="leaf" d="M0 0 C 16 -12 40 -12 58 0 C 40 12 16 12 0 0 Z" transform="translate(94 38) rotate(-30) scale(.66)"/>
+          </svg>
+        </div>
+        <span class="open-label">Toca el sello para abrir</span>
+      </div>
     </div>
-  </section>
+  </div>
 
-  <main id="invitation" class="is-hidden">
-    <header class="hero section">
-      <div class="hero-copy">
-        <p class="eyebrow">¡Nos casamos!</p>
-        <h1>Noel <em>&</em><br>Estefany</h1>
-        <p class="hero-intro">Hay momentos que se vuelven inolvidables cuando se comparten con las personas que queremos.</p>
-        <div class="date-line"><span>29</span><span class="date-month">MARZO<br>2027</span><span>LUNES</span></div>
-        <p class="guest-greeting" id="guestGreeting">Con mucha alegría, queremos invitarte.</p>
-      </div>
-      <div class="hero-photo photo-placeholder" id="heroPhoto">
-        <span class="photo-label">Aquí irá nuestra fotografía principal</span>
-      </div>
-      <div class="hero-bottom">UN DÍA PARA RECORDAR <span>♥</span></div>
-    </header>
+  <!-- ===================== INVITACIÓN ===================== -->
+  <main id="invitation" aria-hidden="true">
 
+    <!-- HERO -->
+    <section class="hero section" id="inicio">
+      <div class="hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">¡Nos casamos!</p>
+          <h1 class="hero-names">Noel <span class="amp">&amp;</span><br>Estefany</h1>
+          <p class="hero-date">29 · 03 · 2027</p>
+          <p class="hero-intro">Hay momentos que se vuelven inolvidables cuando se comparten con las personas que queremos.</p>
+        </div>
+        <figure class="hero-photo reveal">
+          <img class="js-photo" src="assets/foto-principal.jpg" alt="Noel y Estefany">
+          <figcaption class="photo-fallback">
+            <span class="photo-label">Aquí irá nuestra fotografía principal</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CITA -->
     <section class="quote-section section">
-      <p class="eyebrow">Nuestro deseo</p>
-      <blockquote>“El amor es paciente y bondadoso”.</blockquote>
-      <p class="quote-reference">1 Corintios 13:4</p>
-      <p class="section-description">Nos hace mucha ilusión compartir contigo el comienzo de esta nueva etapa.</p>
+      <div class="reveal">
+        <p class="eyebrow">Nuestro deseo</p>
+        <blockquote>“El amor es paciente y bondadoso”.</blockquote>
+        <p class="quote-reference">1 Corintios 13:4</p>
+      </div>
     </section>
 
-    <section class="schedule-section section">
-      <div class="section-heading">
-        <p class="eyebrow">Celebremos juntos</p>
-        <h2>Un día especial</h2>
-        <p class="section-description">Estos son los momentos que hemos preparado para celebrar nuestra unión.</p>
+    <!-- MENSAJE DE INVITACIÓN -->
+    <section class="invite-section section">
+      <div class="reveal">
+        <p class="eyebrow">Hemos reservado un lugar para ti</p>
+        <h2 class="section-title">Queremos compartir este día contigo</h2>
+        <p class="invite-guest" id="guestGreeting">Con mucha alegría, queremos invitarte.</p>
+        <p class="lead">Rodeados de nuestras familias, tenemos el agrado de invitarte a celebrar nuestra unión y a acompañarnos en este día tan especial.</p>
       </div>
-      <div class="timeline">
-        <article class="timeline-item">
-          <span class="timeline-time">2:00 p. m.</span>
-          <div><h3>Consejo matrimonial</h3><p>Salón del Reino de los Testigos de Jehová</p><p>Av. Las Flores de Primavera 872</p>
-            <a class="text-link" href="https://www.google.com/maps/search/?api=1&query=Av.+Las+Flores+de+Primavera+872" target="_blank" rel="noopener">Ver ubicación ↗</a>
+    </section>
+
+    <!-- CUENTA REGRESIVA -->
+    <section class="count section" id="cuenta">
+      <div class="count-paper reveal">
+        <p class="eyebrow">Nuestra boda</p>
+        <h2 class="section-title">Solo faltan</h2>
+        <div class="timer" role="timer" aria-label="Cuenta regresiva para la boda">
+          <div class="unit"><span class="num" id="days">0</span><span class="unit-label">Días</span></div>
+          <div class="unit"><span class="num" id="hours">00</span><span class="unit-label">Horas</span></div>
+          <div class="unit"><span class="num" id="mins">00</span><span class="unit-label">Minutos</span></div>
+          <div class="unit"><span class="num" id="secs">00</span><span class="unit-label">Segundos</span></div>
+        </div>
+        <p class="count-date">Lunes 29 de marzo de 2027 · Lima, Perú</p>
+      </div>
+    </section>
+
+    <!-- DETALLES DEL EVENTO -->
+    <section class="details section" id="detalles">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Detalles del evento</p>
+        <h2 class="section-title">El gran día</h2>
+      </div>
+      <div class="details-grid">
+        <article class="detail-card reveal">
+          <span class="detail-number">01</span>
+          <h3>Consejo matrimonial</h3>
+          <p class="detail-time">2:00 p. m.</p>
+          <p class="detail-place">Salón del Reino de los Testigos de Jehová</p>
+          <p class="detail-address">Av. Las Flores de Primavera 872</p>
+          <a class="btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Las+Flores+de+Primavera+872" target="_blank" rel="noopener">Ver ubicación</a>
+        </article>
+        <article class="detail-card reveal">
+          <span class="detail-number">02</span>
+          <h3>Recepción</h3>
+          <p class="detail-time">5:00 p. m.</p>
+          <p class="detail-place">Centro de Convenciones El Gran Salón 2</p>
+          <p class="detail-address">Llegada de los novios y recepción de invitados</p>
+          <a class="btn-ghost" href="https://maps.app.goo.gl/w4nsSLUPaaWCjkxo9" target="_blank" rel="noopener">Ver ubicación</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROGRAMA -->
+    <section class="program section" id="programa">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Programa</p>
+        <h2 class="section-title">Nuestra boda <span class="heart">♥</span></h2>
+      </div>
+      <ol class="program-list">
+        <li class="program-item reveal">
+          <span class="program-time">2:00 p. m.</span>
+          <div class="program-body">
+            <h3>Consejo matrimonial</h3>
+            <p>Salón del Reino de los Testigos de Jehová</p>
           </div>
-        </article>
-        <article class="timeline-item">
-          <span class="timeline-time">5:00 p. m.</span>
-          <div><h3>Llegada de los novios</h3><p>Centro de Convenciones El Gran Salón 2</p>
-            <a class="text-link" href="https://maps.app.goo.gl/w4nsSLUPaaWCjkxo9" target="_blank" rel="noopener">Ver ubicación ↗</a>
+        </li>
+        <li class="program-item reveal">
+          <span class="program-time">5:00 p. m.</span>
+          <div class="program-body">
+            <h3>Llegada de los novios</h3>
+            <p>Centro de Convenciones El Gran Salón 2</p>
           </div>
-        </article>
-        <article class="timeline-item">
-          <span class="timeline-time">6:00 p. m.</span>
-          <div><h3>Inicio de la celebración</h3><p>¡Que comience la fiesta!</p></div>
-        </article>
-        <article class="timeline-item">
-          <span class="timeline-time">8:00 p. m.</span>
-          <div><h3>Cena</h3><p>Compartiremos una cena especial.</p></div>
-        </article>
-        <article class="timeline-item">
-          <span class="timeline-time">Después</span>
-          <div><h3>Seguimos celebrando</h3><p>La fiesta continúa. ¡A disfrutar juntos!</p></div>
-        </article>
-      </div>
+        </li>
+        <li class="program-item reveal">
+          <span class="program-time">6:00 p. m.</span>
+          <div class="program-body">
+            <h3>Inicio de la celebración</h3>
+            <p>¡Que comience la fiesta!</p>
+          </div>
+        </li>
+        <li class="program-item reveal">
+          <span class="program-time">8:00 p. m.</span>
+          <div class="program-body">
+            <h3>Cena</h3>
+            <p>Compartiremos una cena especial.</p>
+          </div>
+        </li>
+        <li class="program-item reveal">
+          <span class="program-time">Después</span>
+          <div class="program-body">
+            <h3>Seguimos celebrando</h3>
+            <p>La fiesta continúa. ¡A disfrutar juntos!</p>
+          </div>
+        </li>
+      </ol>
+      <p class="program-thanks reveal">Gracias por ser parte de este día tan especial</p>
     </section>
 
-    <section class="gallery-section section">
-      <div class="section-heading">
-        <p class="eyebrow">Pequeños grandes momentos</p>
-        <h2>Nuestra historia</h2>
-        <p class="section-description">Unas fotografías de los momentos que nos trajeron hasta aquí.</p>
+    <!-- GALERÍA -->
+    <section class="gallery section" id="galeria">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Nosotros</p>
+        <h2 class="section-title">Nuestra historia</h2>
       </div>
-      <div class="gallery">
-        <div class="gallery-photo photo-placeholder"><span class="photo-label">Fotografía 1</span></div>
-        <div class="gallery-photo photo-placeholder"><span class="photo-label">Fotografía 2</span></div>
-        <div class="gallery-photo photo-placeholder"><span class="photo-label">Fotografía 3</span></div>
+      <div class="gallery-track">
+        <figure class="gallery-item">
+          <img class="js-photo" src="assets/foto-1.jpg" alt="Noel y Estefany · fotografía 1">
+          <figcaption class="photo-label">Fotografía 1</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img class="js-photo" src="assets/foto-2.jpg" alt="Noel y Estefany · fotografía 2">
+          <figcaption class="photo-label">Fotografía 2</figcaption>
+        </figure>
+        <figure class="gallery-item">
+          <img class="js-photo" src="assets/foto-3.jpg" alt="Noel y Estefany · fotografía 3">
+          <figcaption class="photo-label">Fotografía 3</figcaption>
+        </figure>
       </div>
-      <p class="photo-instruction">Las fotografías se incorporarán cuando nos compartas los archivos.</p>
+      <p class="swipe-hint reveal">Desliza para ver más <span aria-hidden="true">→</span></p>
     </section>
 
-    <section class="rsvp-section section">
-      <p class="eyebrow">Nos encantará contar contigo</p>
-      <h2>¿Nos acompañas?</h2>
-      <p class="section-description">Por favor, confirma tu asistencia hasta el <strong>28 de febrero de 2027</strong>.</p>
-      <div class="rsvp-card">
-        <p class="rsvp-guest" id="rsvpGuest">Tu invitación es especial.</p>
-        <button class="rsvp-button" id="confirmButton" type="button">Confirmar asistencia <span>↗</span></button>
-        <p class="rsvp-note" id="rsvpNote">Tu confirmación se registrará en nuestro formulario.</p>
+    <!-- CONFIRMACIÓN DE ASISTENCIA (RSVP) -->
+    <section class="rsvp section" id="confirmar">
+      <div class="rsvp-paper reveal">
+        <p class="eyebrow">Gracias por acompañarnos</p>
+        <h2 class="section-title">Confirma tu asistencia</h2>
+        <p class="rsvp-text">Tu presencia hará este día aún más especial. Por favor, confirma tu asistencia.</p>
+        <p class="rsvp-deadline"><strong>Fecha límite de confirmación:</strong><br>28 de febrero de 2027</p>
+
+        <div class="rsvp-card" id="rsvpCard">
+          <p class="rsvp-guest" id="rsvpGuest">Invitación personal</p>
+          <p class="rsvp-question">¿Nos acompañarás?</p>
+
+          <div class="rsvp-options">
+            <label class="radio-card">
+              <input type="radio" name="confirmacion" value="Sí">
+              <span class="radio-inner">
+                <span class="radio-circle" aria-hidden="true"></span>
+                <span class="radio-label">Sí, asistiré con alegría</span>
+              </span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="confirmacion" value="No">
+              <span class="radio-inner">
+                <span class="radio-circle" aria-hidden="true"></span>
+                <span class="radio-label">No podré asistir</span>
+              </span>
+            </label>
+          </div>
+
+          <button class="rsvp-button" id="confirmButton" type="button">Confirmar asistencia</button>
+          <p class="rsvp-mensaje" id="rsvpMensaje" role="status" aria-live="polite"></p>
+          <p class="rsvp-fallback" id="rsvpFallback" hidden>
+            Si el botón no funciona, <a id="rsvpFallbackLink" href="#" target="_blank" rel="noopener">confirma desde el formulario alternativo</a>.
+          </p>
+        </div>
       </div>
     </section>
-
-    <footer class="footer section">
-      <div class="footer-monogram">N <span>&</span> E</div>
-      <p>Con cariño,</p>
-      <h2>Noel & Estefany</h2>
-      <p class="footer-date">29 · 03 · 2027</p>
-      <p class="footer-thanks">Gracias por ser parte de nuestra historia.</p>
-    </footer>
   </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="footer section">
+    <div class="reveal">
+      <p class="eyebrow">Te esperamos</p>
+      <div class="footer-monogram">N <span>&amp;</span> E</div>
+      <h2>Noel <span>&amp;</span> Estefany</h2>
+      <p class="footer-date">29 de marzo de 2027</p>
+      <p class="footer-thanks">Gracias por ser parte de nuestra historia.</p>
+    </div>
+  </footer>
+
+  <!-- AVISO EMERGENTE -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>

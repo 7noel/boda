@@ -1,26 +1,135 @@
-INVITACIÓN DIGITAL — NOEL & ESTEFANY
+========================================================================
+INVITACIÓN DE BODA · NOEL & ESTEFANY · 29 · 03 · 2027
+========================================================================
 
-Archivos:
-- index.html: estructura y contenido.
-- styles.css: diseño adaptable a celulares y computadoras.
-- script.js: apertura de invitación, saludo personalizado y enlace de confirmación.
-- assets/: coloca aquí las fotografías cuando estén listas.
+Sitio publicado con GitHub Pages (repositorio: 7noel/boda).
 
-PUBLICAR EN GITHUB PAGES
-1. Crea un repositorio público en GitHub, por ejemplo: invitacion-noel-estefany.
-2. Sube index.html, styles.css, script.js y la carpeta assets.
-3. En el repositorio entra a Settings > Pages.
-4. En "Build and deployment", selecciona "Deploy from a branch".
-5. Selecciona la rama main y la carpeta / (root), y guarda.
-6. GitHub te mostrará la dirección publicada.
+--------------------------------------------------------------
+1. ARCHIVOS DEL PROYECTO
+--------------------------------------------------------------
 
-ENLACES PERSONALIZADOS
-La página lee estos parámetros:
-?codigo=INV-001&nombre=Rafael
+  index.html            Página de la invitación.
+  styles.css            Estilos (paleta olivo / crema / dorado).
+  script.js             Lógica: sobre de portada, cuenta regresiva,
+                        galería, y confirmación de asistencia (RSVP).
+  apps-script/Codigo.gs Copia del código de Google Apps Script que
+                        debes tener pegado en el editor de Apps Script.
+  LEEME.txt             Este archivo.
 
-IMPORTANTE
-- El botón de confirmación usa el enlace de Google Apps Script que se compartió como ejemplo.
-- Antes de enviar invitaciones reales, prueba el flujo con un código de prueba.
-- El nombre de la URL solo personaliza el saludo; la validación real del código y de los invitados debe realizarse en Google Apps Script/Sheets.
-- Las fotos todavía son espacios reservados. Añade tus fotos en assets y luego se actualizarán las rutas en el HTML.
-- Verifica que la fecha, los lugares y los horarios estén correctos antes de publicar.
+  Carpeta opcional "assets" para las fotografías (ver punto 5).
+
+--------------------------------------------------------------
+2. CÓMO FUNCIONA LA INVITACIÓN
+--------------------------------------------------------------
+
+Cada invitado recibe un enlace con su código y su nombre:
+
+  https://TU-USUARIO.github.io/boda/?codigo=INV-001&nombre=Rafael
+
+  - Al abrir, aparece un sobre con sello de cera ("Toca el sello
+    para abrir").
+  - La invitación muestra el saludo personalizado con el nombre,
+    la cuenta regresiva, los detalles del evento, el programa,
+    la galería y la sección "Confirma tu asistencia".
+  - Al confirmar, la respuesta se guarda DIRECTAMENTE en la hoja
+    de cálculo "Invitados" (ya no es necesario redirigir a
+    Formulario.html). La página muestra "¡Gracias! Tu
+    confirmación ha sido registrada." y bloquea el formulario.
+  - Si el invitado vuelve a abrir su enlace, la página consulta a
+    la hoja y le indica que ya registró su respuesta.
+  - Si el código no existe en la hoja, se muestra un aviso de
+    error y el formulario queda bloqueado. Si el enlace no trae
+    código, el formulario aparece bloqueado con una indicación.
+  - La hoja de cálculo es la que manda: aunque el navegador guarde
+    una respuesta anterior, si en la hoja la columna E está vacía o
+    en "Pendiente", el formulario se vuelve a habilitar.
+
+  Parámetros de la URL (opcionales):
+    codigo = código del invitado (columna A de la hoja "Invitados")
+    nombre = nombre a mostrar en el saludo
+
+  La comunicación con Google Apps Script se hace por JSONP
+  (etiquetas <script>), lo que evita los bloqueos de CORS.
+
+--------------------------------------------------------------
+3. CONFIGURACIÓN EN GOOGLE APPS SCRIPT  (IMPORTANTE)
+--------------------------------------------------------------
+
+El archivo apps-script/Codigo.gs agrega a la aplicación web:
+  - ?accion=confirmar  → guarda la respuesta (JSONP / JSON)
+  - ?accion=estado     → consulta si un código ya respondió
+  - doPost             → alternativa para enviar JSON por POST
+y mantiene el formulario alojado en Google (Formulario.html) como
+respaldo. También corrige un detalle del código anterior: ahora la
+columna E vacía se considera "pendiente" (antes solo se aceptaba
+el texto "Pendiente").
+
+Pasos para actualizar (sin cambiar la URL /exec existente):
+  1. Abre el proyecto en https://script.google.com
+  2. Reemplaza TODO el contenido de "Código.gs" por el contenido de
+     apps-script/Codigo.gs. No borres "Formulario.html".
+  3. Guarda (Ctrl + S).
+  4. Menú Implementar → Gestionar implementaciones → ✏️ (Editar)
+     → Versión: "Nueva versión" → Implementar.
+     (Así se conserva la MISMA URL /exec que ya usa script.js.)
+  5. Comprueba en el navegador que esta dirección devuelve texto
+     JavaScript parecido a  miFuncion({"exito":true,...});  :
+
+     https://script.google.com/macros/s/AKfycbx0thv7ibU-rfyT4MP_sQ8lzv5t5nWPWn6ElBn9bhs3jmOX8A2bGKLymdSnKGgTVvwK1g/exec?accion=estado&codigo=CODIGO_REAL&callback=miFuncion
+
+     Si en lugar de eso aparece el formulario HTML, falta redeployar
+     una nueva versión (paso 4) o la publicación de la app web no
+     tiene acceso "Cualquier persona".
+
+Si alguna vez cambia la URL /exec, actualiza CONFIG.scriptUrl al
+inicio de script.js.
+
+Columnas usadas de la hoja "Invitados":
+  Columna A (1): Código del invitado.
+  Columna E (5): Confirmación. Valores: vacío o "Pendiente" (aún no
+                 responde), "Sí" o "No". El código solo escribe "Sí"
+                 o "No" en esa columna.
+  Columna G (7): Fecha y hora en que respondió (se escribe sola).
+
+--------------------------------------------------------------
+4. CÓMO PROBAR
+--------------------------------------------------------------
+
+  1. Local (Laragon): http://boda.test/?codigo=CODIGO_REAL&nombre=Prueba
+     (usa un código real de la hoja "Invitados" que esté vacío o
+     "Pendiente").
+  2. Toca el sello para abrir la invitación.
+  3. Elige "Sí, asistiré con alegría" y pulsa "Confirmar asistencia".
+     Debe aparecer el mensaje de agradecimiento y en la hoja deben
+     quedar la columna E = "Sí" y la columna G con la fecha/hora.
+  4. Vuelve a abrir el mismo enlace: debe indicar que ya registraste
+     tu respuesta.
+  5. Prueba con un código inexistente: al abrir la invitación debe
+     mostrar "Código de invitación no válido." y el formulario debe
+     quedar bloqueado (no se puede pulsar el botón).
+  6. Prueba sin parámetros (http://boda.test/): el formulario debe
+     aparecer bloqueado con el aviso del código personal.
+
+--------------------------------------------------------------
+5. FOTOGRAFÍAS
+--------------------------------------------------------------
+
+Las fotos se muestran como marcadores ("Fotografía 1", etc.). Para
+colocar fotos reales, crea la carpeta "assets" y agrega:
+
+  assets/foto-principal.jpg   (foto del hero, formato vertical 4:5)
+  assets/foto-1.jpg           (galería)
+  assets/foto-2.jpg           (galería)
+  assets/foto-3.jpg           (galería)
+
+No hace falta editar el HTML: si el archivo existe se muestra la
+foto y, si no existe, se ve el marcador. Las fotos de la galería se
+pueden ampliar (lightbox).
+
+--------------------------------------------------------------
+6. PUBLICACIÓN
+--------------------------------------------------------------
+
+Sube los cambios a la rama "main" del repositorio 7noel/boda; GitHub
+Pages publica automáticamente index.html, styles.css, script.js y la
+carpeta assets.
