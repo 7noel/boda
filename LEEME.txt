@@ -11,12 +11,23 @@ Sitio publicado con GitHub Pages (repositorio: 7noel/boda).
   index.html            Página de la invitación.
   styles.css            Estilos (paleta olivo / crema / dorado).
   script.js             Lógica: sobre de portada, cuenta regresiva,
-                        galería, y confirmación de asistencia (RSVP).
+                        galería, música y confirmación de asistencia
+                        (RSVP). El bloque CONFIG del inicio concentra la
+                        URL de Apps Script, las FOTOS y la CANCIÓN.
   apps-script/Codigo.gs Copia del código de Google Apps Script que
                         debes tener pegado en el editor de Apps Script.
+  assets/fotos/         Fotos optimizadas que se publican:
+                        principal.jpg (4:5) y galeria-1.jpg, galeria-2.jpg...
+  assets/music/         cancion.mp3: la canción que suena al abrir el sobre.
+  assets/images/        Fotos originales (pesadas): NO se publican, están
+                        en .gitignore. Solo sirven de origen para
+                        tools/preparar-fotos.ps1.
+  tools/preparar-fotos.ps1  Script opcional (PowerShell) que recorta y
+                        reduce las fotos originales hacia assets/fotos.
+  .gitignore            Evita subir assets/images, los otros MP3 y los .zip.
   LEEME.txt             Este archivo.
 
-  Carpeta opcional "assets" para las fotografías (ver punto 5).
+  Para cambiar fotos o canción: ver el punto 5.
 
 --------------------------------------------------------------
 2. CÓMO FUNCIONA LA INVITACIÓN
@@ -109,27 +120,81 @@ Columnas usadas de la hoja "Invitados":
      quedar bloqueado (no se puede pulsar el botón).
   6. Prueba sin parámetros (http://boda.test/): el formulario debe
      aparecer bloqueado con el aviso del código personal.
+  7. Música: al tocar el sello debe empezar a sonar la canción y
+     aparecer el botón redondo con la nota musical (♪) abajo a la
+     derecha. Al pulsarlo se pausa (se dibuja una raya sobre la nota)
+     y al pulsarlo de nuevo continúa. Si recargas la página, se
+     recuerda si la habías silenciado.
+  8. Fotos: la foto principal debe verse en el hero (recortada en
+     vertical) y las 5 fotos de la galería al desplazar; al pulsar
+     una se amplía a pantalla completa.
 
 --------------------------------------------------------------
-5. FOTOGRAFÍAS
+5. CÓMO CAMBIAR LAS FOTOS Y LA CANCIÓN
 --------------------------------------------------------------
 
-Las fotos se muestran como marcadores ("Fotografía 1", etc.). Para
-colocar fotos reales, crea la carpeta "assets" y agrega:
+Todo se controla desde UN solo lugar: el bloque CONFIG al inicio de
+script.js (está marcado con "EDITA AQUÍ"):
 
-  assets/foto-principal.jpg   (foto del hero, formato vertical 4:5)
-  assets/foto-1.jpg           (galería)
-  assets/foto-2.jpg           (galería)
-  assets/foto-3.jpg           (galería)
+  fotos: {
+    principal: "assets/fotos/principal.jpg",  // foto grande del inicio
+    posicion: "50% 45%",                      // encuadre: "horizontal vertical"
+    galeria: [                                // una ruta por foto, en orden
+      "assets/fotos/galeria-1.jpg",
+      "assets/fotos/galeria-2.jpg",
+      "assets/fotos/galeria-3.jpg",
+      "assets/fotos/galeria-4.jpg",
+      "assets/fotos/galeria-5.jpg"
+    ]
+  },
+  cancion: {
+    archivo: "assets/music/cancion.mp3",      // "" = sin música
+    volumen: 0.5                              // de 0 a 1
+  }
 
-No hace falta editar el HTML: si el archivo existe se muestra la
-foto y, si no existe, se ve el marcador. Las fotos de la galería se
-pueden ampliar (lightbox).
+CAMBIAR UNA FOTO (lo más rápido, sin tocar código):
+  1. Copia la foto nueva a assets\fotos con el MISMO nombre
+     (principal.jpg o galeria-N.jpg) y sobrescribe la anterior.
+  2. Listo. Medidas recomendadas:
+       assets\fotos\principal.jpg   vertical 4:5  (1000 x 1250 px)
+       assets\fotos\galeria-N.jpg   760 x 920 px
+     (La foto principal se recorta con object-fit: cover; si la cara
+      queda cortada o demasiado arriba/abajo, ajusta "posicion": el
+      segundo valor la sube (p. ej. "50% 30%") o la baja ("50% 60%").)
+
+AÑADIR, QUITAR O REORDENAR FOTOS DE LA GALERÍA:
+  Edita la lista "galeria" del CONFIG (una ruta por línea, en el orden
+  en que quieres que aparezcan). Puedes poner 3, 5, 8... Si la lista
+  queda vacía, la sección de galería se oculta sola.
+
+OPTIMIZAR TUS FOTOS ORIGINALES (recomendado):
+  Los originales están en assets\images (no se publican: pesan ~90 MB).
+  El script tools\preparar-fotos.ps1 los gira según la orientación
+  EXIF, los recorta al formato de la web y los guarda en assets\fotos:
+    1. Abre tools\preparar-fotos.ps1 y edita las listas $principal y
+       $galeria con los nombres de archivo que quieras usar
+       (posX = 0 izquierda, 0.5 centro, 1 derecha).
+    2. En PowerShell, desde la carpeta del proyecto:
+         powershell -ExecutionPolicy Bypass -File tools\preparar-fotos.ps1
+    3. Sube los cambios (git add assets/fotos, commit, push).
+
+CAMBIAR LA CANCIÓN:
+  1. Copia tu MP3 a assets\music\cancion.mp3 (mismo nombre), o cambia
+     la ruta en CONFIG.cancion.archivo.
+  2. La música empieza al tocar el sello del sobre (los navegadores
+     solo dejan sonar audio tras un toque) y se repite en bucle; el
+     botón ♪ la pausa o reanuda.
+  3. Para dejar la invitación sin música: archivo: ""  (el botón ♪
+     desaparece solo).
+
+Si un archivo de foto no existe, se ve el marcador ("Fotografía N")
+sin errores; si el MP3 no existe, el botón ♪ se oculta.
 
 --------------------------------------------------------------
 6. PUBLICACIÓN
 --------------------------------------------------------------
 
 Sube los cambios a la rama "main" del repositorio 7noel/boda; GitHub
-Pages publica automáticamente index.html, styles.css, script.js y la
-carpeta assets.
+Pages publica automáticamente index.html, styles.css, script.js y las
+carpetas assets/fotos y assets/music. Los originales de assets/images,
+los otros MP3 y el .zip quedan fuera gracias a .gitignore.

@@ -10,13 +10,46 @@
   // -------------------------------------------------------------------------
   // Configuración
   // -------------------------------------------------------------------------
+  // =====================  EDITA AQUÍ  ======================================
+  //  FOTOS Y CANCIÓN DE LA INVITACIÓN
+  //
+  //  · fotos.principal : foto grande del inicio. Conviene que sea vertical
+  //                      en formato 4:5 (p. ej. 1000 x 1250 px).
+  //  · fotos.posicion  : encuadre de la foto principal, "horizontal vertical".
+  //                      "50% 45%" = centrada y algo hacia arriba; sube el
+  //                      segundo valor (p. ej. "50% 30%") para ver más arriba.
+  //  · fotos.galeria   : una ruta por foto, en el orden en que se muestran.
+  //                      Puedes poner las que quieras (3, 5, 8...).
+  //  · cancion.archivo : MP3 que suena al abrir el sobre ("" = sin música).
+  //  · cancion.volumen : de 0 a 1 (0.5 = volumen medio).
+  //
+  //  Para cambiar una foto lo más fácil es reemplazar el archivo por otro
+  //  con el MISMO nombre dentro de assets/fotos (ver LEEME.txt, sección 5).
+  // =========================================================================
   const CONFIG = {
     // URL /exec de la implementación de Google Apps Script (mantener la misma).
     scriptUrl: "https://script.google.com/macros/s/AKfycbx0thv7ibU-rfyT4MP_sQ8lzv5t5nWPWn6ElBn9bhs3jmOX8A2bGKLymdSnKGgTVvwK1g/exec",
     // Fecha de la boda (29 de marzo de 2027, 2:00 p. m. hora de Lima, UTC-5).
     fechaBoda: "2027-03-29T14:00:00-05:00",
     // Tiempo máximo de espera para la respuesta de Google Apps Script (ms).
-    timeout: 15000
+    timeout: 15000,
+
+    fotos: {
+      principal: "assets/fotos/principal.jpg",
+      posicion: "50% 45%",
+      galeria: [
+        "assets/fotos/galeria-1.jpg",
+        "assets/fotos/galeria-2.jpg",
+        "assets/fotos/galeria-3.jpg",
+        "assets/fotos/galeria-4.jpg",
+        "assets/fotos/galeria-5.jpg"
+      ]
+    },
+
+    cancion: {
+      archivo: "assets/music/cancion.mp3",
+      volumen: 0.5
+    }
   };
 
   const sinAnimacion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -49,6 +82,10 @@
     if (portadaAbierta) return;
     portadaAbierta = true;
 
+    // Música: suena a partir del toque en el sello (gesto del usuario, necesario
+    // en iPhone / Safari), salvo que el invitado la haya silenciado antes.
+    if (audioCancion && musicaActivaGuardada()) reproducirMusica();
+
     cover.classList.add("unsealing");
     if (invitation) invitation.removeAttribute("aria-hidden");
 
@@ -68,6 +105,88 @@
       }
     });
   }
+
+  // -------------------------------------------------------------------------
+  // Música de fondo (CONFIG.cancion)
+  // Un solo reproductor en bucle + botón flotante con la nota musical.
+  // Se recuerda en el navegador si el invitado la dejó silenciada.
+  // -------------------------------------------------------------------------
+  const CLAVE_MUSICA = "musica_noel_estefany";
+  const archivoCancion = (CONFIG.cancion && CONFIG.cancion.archivo) || "";
+  const audioCancion = archivoCancion ? new Audio() : null;
+  let botonMusica = null;
+
+  function musicaActivaGuardada() {
+    try { return window.localStorage.getItem(CLAVE_MUSICA) !== "off"; }
+    catch (e) { return true; }
+  }
+
+  function guardarMusicaActiva(activa) {
+    try { window.localStorage.setItem(CLAVE_MUSICA, activa ? "on" : "off"); }
+    catch (e) { /* sin almacenamiento: no hay nada que recordar */ }
+  }
+
+  function actualizarBotonMusica() {
+    if (!botonMusica || !audioCancion) return;
+    const sonando = !audioCancion.paused && !audioCancion.ended;
+    botonMusica.classList.toggle("is-playing", sonando);
+    botonMusica.setAttribute("aria-pressed", sonando ? "true" : "false");
+    botonMusica.setAttribute("aria-label", sonando ? "Pausar música" : "Reproducir música");
+    botonMusica.title = sonando ? "Pausar música" : "Reproducir música";
+  }
+
+  function reproducirMusica() {
+    if (!audioCancion) return;
+    guardarMusicaActiva(true);
+    const intento = audioCancion.play();
+    // play() devuelve una promesa en los navegadores modernos; si el navegador
+    // bloquea la reproducción solo se refleja el estado (botón en pausa).
+    if (intento && typeof intento.then === "function") {
+      intento.then(actualizarBotonMusica, actualizarBotonMusica);
+    } else {
+      actualizarBotonMusica();
+    }
+  }
+
+  function pausarMusica() {
+    if (!audioCancion) return;
+    audioCancion.pause();
+    guardarMusicaActiva(false);
+    actualizarBotonMusica();
+  }
+
+  function prepararMusica() {
+    if (!audioCancion) return;
+
+    const volumen = Number(CONFIG.cancion.volumen);
+    audioCancion.preload = "none";
+    audioCancion.loop = true;
+    audioCancion.volume = isFinite(volumen) ? Math.min(1, Math.max(0, volumen)) : 0.5;
+    audioCancion.src = archivoCancion;
+
+    audioCancion.addEventListener("play", actualizarBotonMusica);
+    audioCancion.addEventListener("pause", actualizarBotonMusica);
+    audioCancion.addEventListener("error", () => {
+      actualizarBotonMusica();
+      // Si el archivo no existe, se oculta el botón para no dejar un control muerto.
+      if (botonMusica) botonMusica.classList.add("is-error");
+    });
+
+    botonMusica = document.createElement("button");
+    botonMusica.type = "button";
+    botonMusica.id = "musicToggle";
+    botonMusica.className = "music-toggle";
+    botonMusica.innerHTML = '<span class="music-icon" aria-hidden="true">♪</span>';
+    botonMusica.setAttribute("aria-label", "Reproducir música");
+    botonMusica.setAttribute("aria-pressed", "false");
+    botonMusica.addEventListener("click", () => {
+      if (audioCancion.paused || audioCancion.ended) reproducirMusica();
+      else pausarMusica();
+    });
+    document.body.appendChild(botonMusica);
+    actualizarBotonMusica();
+  }
+  prepararMusica();
 
   // -------------------------------------------------------------------------
   // Animación de aparición al hacer scroll
@@ -107,6 +226,50 @@
   }
   actualizarCuenta();
   window.setInterval(actualizarCuenta, 1000);
+
+  // -------------------------------------------------------------------------
+  // Fotografías: la foto principal y la galería salen de CONFIG.fotos
+  // (el HTML solo tiene los huecos; aquí se rellenan)
+  // -------------------------------------------------------------------------
+  function aplicarFotos() {
+    const fotos = CONFIG.fotos || {};
+
+    // Foto principal del inicio
+    const fotoPrincipal = document.querySelector(".hero-photo img.js-photo");
+    if (fotoPrincipal && fotos.principal) {
+      fotoPrincipal.src = fotos.principal;
+      if (fotos.posicion) fotoPrincipal.style.objectPosition = fotos.posicion;
+    }
+
+    // Galería: una figura por cada ruta de CONFIG.fotos.galeria
+    const galeria = Array.isArray(fotos.galeria) ? fotos.galeria.filter(Boolean) : [];
+    const track = $("galleryTrack");
+    if (track) {
+      track.innerHTML = "";
+      galeria.forEach((ruta, i) => {
+        const figura = document.createElement("figure");
+        figura.className = "gallery-item";
+
+        const img = document.createElement("img");
+        img.className = "js-photo";
+        img.src = ruta;
+        img.alt = "Noel y Estefany · fotografía " + (i + 1);
+
+        const etiqueta = document.createElement("figcaption");
+        etiqueta.className = "photo-label";
+        etiqueta.textContent = "Fotografía " + (i + 1);
+
+        figura.appendChild(img);
+        figura.appendChild(etiqueta);
+        track.appendChild(figura);
+      });
+    }
+
+    // Si no hay fotos en la galería, se oculta toda la sección
+    const seccionGaleria = $("galeria");
+    if (seccionGaleria && !galeria.length) seccionGaleria.hidden = true;
+  }
+  aplicarFotos();
 
   // -------------------------------------------------------------------------
   // Fotografías: marcador cuando una imagen todavía no existe

@@ -597,6 +597,54 @@ h1, h2, h3, blockquote { font-family: var(--serif); font-weight: 500; margin: 0;
 .toast.show { transform: translate(-50%, 0); opacity: 1; }
 
 /* ==========================================================================
+   MÚSICA DE FONDO (botón flotante con la nota musical)
+   Se crea desde script.js (CONFIG.cancion) y se oculta mientras la
+   portada sigue cerrada.
+   ========================================================================== */
+
+.music-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(250, 248, 243, .3);
+  border-radius: 50%;
+  background: rgba(77, 87, 59, .92);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(43, 48, 34, .28);
+  transition: transform .2s, background .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.music-toggle:hover { transform: translateY(-2px); background: var(--olive-dark); }
+.music-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.music-icon { display: block; transform: translateY(-1px); }
+/* En pausa: una raya diagonal sobre la nota */
+.music-toggle:not(.is-playing)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+/* Mientras la portada (el sobre) está cerrada no se muestra */
+body.cover-open .music-toggle { display: none; }
+/* Si el archivo de música no carga, se oculta el botón */
+.music-toggle.is-error { display: none; }
+
+/* ==========================================================================
    GALERÍA AMPLIADA (LIGHTBOX)
    ========================================================================== */
 
@@ -677,5 +725,6 @@ h1, h2, h3, blockquote { font-family: var(--serif); font-weight: 500; margin: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lightbox, .toast, .rsvp-button, .btn-ghost, .radio-card { transition: none; }
+  .lightbox, .toast, .rsvp-button, .btn-ghost, .radio-card, .music-toggle { transition: none; }
+  .music-toggle:hover { transform: none; }
 }

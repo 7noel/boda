@@ -69,7 +69,8 @@
           <p class="hero-intro">Hay momentos que se vuelven inolvidables cuando se comparten con las personas que queremos.</p>
         </div>
         <figure class="hero-photo reveal">
-          <img class="js-photo" src="assets/foto-principal.jpg" alt="Noel y Estefany">
+          <!-- La ruta se asigna desde CONFIG.fotos.principal (script.js) -->
+          <img class="js-photo" alt="Noel y Estefany">
           <figcaption class="photo-fallback">
             <span class="photo-label">Aquí irá nuestra fotografía principal</span>
           </figcaption>
@@ -189,20 +190,8 @@
         <p class="eyebrow">Nosotros</p>
         <h2 class="section-title">Nuestra historia</h2>
       </div>
-      <div class="gallery-track">
-        <figure class="gallery-item">
-          <img class="js-photo" src="assets/foto-1.jpg" alt="Noel y Estefany · fotografía 1">
-          <figcaption class="photo-label">Fotografía 1</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <img class="js-photo" src="assets/foto-2.jpg" alt="Noel y Estefany · fotografía 2">
-          <figcaption class="photo-label">Fotografía 2</figcaption>
-        </figure>
-        <figure class="gallery-item">
-          <img class="js-photo" src="assets/foto-3.jpg" alt="Noel y Estefany · fotografía 3">
-          <figcaption class="photo-label">Fotografía 3</figcaption>
-        </figure>
-      </div>
+      <!-- Las fotos se crean a partir de CONFIG.fotos.galeria (script.js) -->
+      <div class="gallery-track" id="galleryTrack"></div>
       <p class="swipe-hint reveal">Desliza para ver más <span aria-hidden="true">→</span></p>
     </section>
 

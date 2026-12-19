@@ -1,0 +1,6 @@
+# Originales pesados: NO se publican en GitHub Pages.
+# Solo se suben las versiones optimizadas de assets/fotos y assets/music/cancion.mp3
+assets/images/
+assets/music/*.mp3
+!assets/music/cancion.mp3
+*.zip
