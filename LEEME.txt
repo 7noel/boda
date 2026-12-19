@@ -1,0 +1,26 @@
+INVITACIÓN DIGITAL — NOEL & ESTEFANY
+
+Archivos:
+- index.html: estructura y contenido.
+- styles.css: diseño adaptable a celulares y computadoras.
+- script.js: apertura de invitación, saludo personalizado y enlace de confirmación.
+- assets/: coloca aquí las fotografías cuando estén listas.
+
+PUBLICAR EN GITHUB PAGES
+1. Crea un repositorio público en GitHub, por ejemplo: invitacion-noel-estefany.
+2. Sube index.html, styles.css, script.js y la carpeta assets.
+3. En el repositorio entra a Settings > Pages.
+4. En "Build and deployment", selecciona "Deploy from a branch".
+5. Selecciona la rama main y la carpeta / (root), y guarda.
+6. GitHub te mostrará la dirección publicada.
+
+ENLACES PERSONALIZADOS
+La página lee estos parámetros:
+?codigo=INV-001&nombre=Rafael
+
+IMPORTANTE
+- El botón de confirmación usa el enlace de Google Apps Script que se compartió como ejemplo.
+- Antes de enviar invitaciones reales, prueba el flujo con un código de prueba.
+- El nombre de la URL solo personaliza el saludo; la validación real del código y de los invitados debe realizarse en Google Apps Script/Sheets.
+- Las fotos todavía son espacios reservados. Añade tus fotos en assets y luego se actualizarán las rutas en el HTML.
+- Verifica que la fecha, los lugares y los horarios estén correctos antes de publicar.
