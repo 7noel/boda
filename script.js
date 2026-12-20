@@ -42,7 +42,10 @@
         "assets/fotos/galeria-2.jpg",
         "assets/fotos/galeria-3.jpg",
         "assets/fotos/galeria-4.jpg",
-        "assets/fotos/galeria-5.jpg"
+        "assets/fotos/galeria-5.jpg",
+        "assets/fotos/galeria-6.jpg",
+        "assets/fotos/galeria-7.jpg",
+        "assets/fotos/galeria-8.jpg"
       ]
     },
 
